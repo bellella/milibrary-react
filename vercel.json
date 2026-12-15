@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/milibrary", "destination": "/app.html" },
+    { "source": "/design", "destination": "/app.html" },
+    { "source": "/example1", "destination": "/app.html" },
+    { "source": "/example2", "destination": "/app.html" },
+    { "source": "/example3", "destination": "/app.html" },
+    { "source": "/example4", "destination": "/app.html" }
+  ]
+}
