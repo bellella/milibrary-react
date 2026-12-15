@@ -99,7 +99,8 @@ html.font-poppins .it{font-style:normal;font-weight:300}
 .chips{font-family:var(--f-kr);font-weight:600;font-size:12px;padding:4px 10px}
 .card{border-radius:24px;border:1px solid color-mix(in srgb,var(--onSurface) 7%,transparent);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--onPrimary) 35%,transparent);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .card.lift:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px color-mix(in srgb,var(--onPrimary) 45%,transparent)}
-.mask{display:block;overflow:hidden;padding-bottom:.06em}
+/* 올라오는 효과용 가림막. j·p·y 꼬리와 기울임 글자 끝이 잘리지 않게 위아래·양옆에 여유를 주고, 같은 만큼 바깥 여백을 당겨 자리는 그대로 둔다 */
+.mask{display:block;overflow:hidden;padding:.08em .12em .28em;margin:-.08em -.12em -.28em}
 .mask>span{display:block}
 
 /* 내비게이션 */
@@ -134,7 +135,7 @@ html.font-poppins .hero h1{font-weight:800;line-height:1.05}
 .bloom canvas{z-index:100;position:absolute;inset:6% 6% 0 6%;width:88%;height:94%;opacity:0;transition:opacity .8s;cursor:pointer;touch-action:pan-y}
 .bloom canvas.on{opacity:1}
 .bloom .mark{display:none}.bloom.noBear .mark{display:flex}
-@media (max-width:899px){.bloom canvas{pointer-events:none}}
+
 /* 섹션 제목: 기존처럼 영어 큰 제목 + 한국어 한 줄 */
 .sec{padding:140px 0 40px}
 .secHead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:56px;flex-wrap:wrap}
@@ -189,7 +190,8 @@ html.font-poppins .items .n{font-style:normal;font-weight:600}
 #youtube{overflow-x:clip}
 .ch{margin-bottom:56px}
 .chName{display:inline-flex;align-items:baseline;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.03em;margin-bottom:18px}
-.chName span{font-size:14px;font-weight:600;color:var(--soft)}
+.chName span{font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
+@media (max-width:749px){.chName{flex-direction:column;align-items:flex-start;gap:2px}}
 .chName:hover span{color:var(--accent)}
 .vc{width:340px;flex-shrink:0;padding:10px;cursor:pointer}
 .vc .vthumb{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
@@ -216,7 +218,7 @@ html.font-poppins .items .n{font-style:normal;font-weight:600}
 /* Mi library 사용법 */
 .milGrid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start;position:relative}
 @media (max-width:999px){.milGrid{grid-template-columns:1fr;gap:36px}}
-@media (max-width:749px){.mil .codeBox{white-space:pre-wrap;word-break:break-all;font-size:12.5px;padding:18px}.mil .tabs button{padding:9px 10px;font-size:13px}.nav .burger{margin-left:auto}.nav .dd{display:none}.nav .links{display:flex;align-items:center;flex:1}}
+@media (max-width:749px){.mil .codeBox{white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;font-size:12px;padding:18px}.mil .tabs button{padding:9px 10px;font-size:13px}.nav .burger{margin-left:auto}.nav .dd{display:none}.nav .links{display:flex;align-items:center;flex:1}}
 .mil .play{background:color-mix(in srgb,var(--onPrimary) 80%,#000);border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);border-radius:22px;overflow:hidden}
 .mil .tabs{display:flex;gap:2px;padding:10px 10px 0;flex-wrap:wrap}
 .mil .tabs button{background:none;border:0;color:var(--primary);opacity:.6;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:14px;cursor:pointer}
@@ -267,6 +269,31 @@ html.font-poppins .contact .h3{font-style:normal;font-weight:800}
 .fontPick button{border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:12px;color:inherit}
 @media (max-width:749px){.fontPick span{display:none}}
 .fontPick button.on{background:var(--onSurface);color:var(--surface)}
+.hero .lead{text-wrap:balance}
+html:lang(ko) .hero .lead{word-break:keep-all}
+html:lang(ja) body{word-break:normal;line-break:strict}
+.nw{white-space:nowrap}
+/* 떠다니는 점은 글자 위로는 지나가도 곰 얼굴은 가리지 않게 */
+.dot{z-index:0}.bloom{z-index:1}
+/* 폰: 곰이 첫 화면의 주인공이 되게 키우고, 고정 버튼이 내용을 가리지 않게 */
+@media (max-width:899px){
+  .hero{padding:58px 0 64px}
+  .bloom{width:92vw;max-width:440px;margin:0 auto -4vw;z-index:1}
+  .hero h1{font-size:clamp(44px,13.2vw,60px);margin-top:6px}
+}
+@media (max-width:749px){
+  .hero .based{font-size:20px;margin-top:10px}
+  .hero .lead{font-size:16px;margin-top:18px}
+  .hero .cta{margin-top:24px;gap:8px}
+  .hero .cta .btn{font-size:15px;padding:12px 20px}
+  .themeDots{display:none}
+  .dot{display:block;z-index:0}
+  .hero .text{z-index:1}
+  .nav .mmTheme{display:flex;gap:14px;padding:16px 0 4px}
+  .nav .mmTheme i{display:block;width:26px;height:26px;border-radius:50%;border:4px double transparent;cursor:pointer}
+  .nav .mmTheme i.on{border-color:var(--onPrimary)}
+}
+@media (min-width:750px){.nav .mmTheme{display:none}}
 </style>
 
 <nav class="nav">
@@ -276,9 +303,9 @@ html.font-poppins .contact .h3{font-style:normal;font-weight:800}
       <a href="/milibrary" class="hide-m">Mi Library</a><a href="/design" class="hide-m">Design</a>
       <span class="dd hide-m"><a href="/example1">Examples ▾</a><span class="ddm"><a href="/example1">example1</a><a href="/example2">example2</a><a href="/example3">example3</a><a href="/example4">example4</a></span></span>
       <a href="#contact" class="hide-m">Contact</a>
-      <button class="burger" id="burger" aria-label="메뉴">☰</button>
     </div>
-    
+    <div class="lang"><button data-lang="ko">ko</button><button data-lang="en">en</button><button data-lang="jp">jp</button></div>
+    <button class="burger" id="burger" aria-label="메뉴">☰</button>
   </div>
   <div class="mmenu" id="mmenu"><a href="#career">Career</a><a href="#projects">Projects</a><a href="#youtube">YouTube</a><a href="#contact">Contact</a><a href="/milibrary">Mi Library</a><a href="/design">Design</a><a href="/example1">example1</a><a href="/example2">example2</a><a href="/example3">example3</a><a href="/example4">example4</a></div>
 </nav>
@@ -293,7 +320,7 @@ html.font-poppins .contact .h3{font-style:normal;font-weight:800}
         <span class="mask"><span data-ani="rise" data-delay="340">Developer</span></span>
       </h1>
       <p class="based disp it" data-ani="fade" data-delay="600">based in Korea.</p>
-      <p class="lead" data-ani="up" data-delay="700"><b>포스텔러</b>를 3년 9개월 동안 만든 풀스택 개발자</p>
+      <p class="lead" data-ani="up" data-delay="700" data-i18n="lead"><b>포스텔러</b>를 3년 9개월 동안 만든 풀스택 개발자</p>
       <div class="cta" data-ani="up" data-delay="820"><a class="btn accent" href="#career">경력 보기 ↓</a><a class="btn secondary" href="/milibrary">Mi library 💜</a></div>
     </div>
     <div class="bloom" data-ani="pop" data-delay="200">
@@ -415,9 +442,9 @@ html.font-poppins .contact .h3{font-style:normal;font-weight:800}
 
 <style>
 /* 챗봇: 기존 카드·칩·❁ 모양 그대로 */
-.chatFab{position:fixed;right:24px;bottom:24px;z-index:210;display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0!important;background:var(--onPrimary);color:var(--primary);border:0;border-radius:999px;padding:14px 20px 14px 16px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 16px 40px -12px color-mix(in srgb,var(--onPrimary) 60%,transparent);transition:transform .3s}
+.chatFab{position:fixed;right:24px;bottom:24px;z-index:210;display:flex;align-items:center;justify-content:center;width:60px;height:60px;padding:0!important;background:var(--onPrimary);color:var(--primary);border:0;border-radius:999px;padding:14px 20px 14px 16px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 0 2px var(--primary),0 16px 40px -12px color-mix(in srgb,var(--onPrimary) 60%,transparent);transition:transform .3s}
 .chatFab:hover{transform:translateY(-3px)}
-.chatFab .f{font-size:30px;line-height:1;color:var(--secondary);font-family:'Poppins',sans-serif;display:inline-block}
+.chatFab .f{display:block;color:var(--secondary)}
 .chat{position:fixed;right:24px;bottom:96px;z-index:220;width:380px;height:560px;max-height:calc(100vh - 130px);display:none;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--surface);color:var(--onSurface);box-shadow:0 40px 80px -30px color-mix(in srgb,var(--onPrimary) 55%,transparent);border:1px solid color-mix(in srgb,var(--onSurface) 8%,transparent)}
 .chat.open{display:flex}
 .chat .hd{background:var(--primary);color:var(--onPrimary);padding:18px 20px;display:flex;align-items:center;gap:12px}
@@ -439,9 +466,9 @@ html.font-poppins .contact .h3{font-style:normal;font-weight:800}
 .chat input:focus{border-color:var(--accent)}
 .chat form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:var(--onAccent);font-size:18px;cursor:pointer;flex-shrink:0}
 .chat .note{font-size:11px;text-align:center;opacity:.5;padding:0 0 10px}
-@media (max-width:749px){.chat{right:0;bottom:0;width:100%;height:100%;max-height:none;border-radius:0}.chatFab{right:14px;bottom:14px;padding:14px}.chatFab .lbl{display:none}.themeDots{bottom:84px!important}}
+@media (max-width:749px){.chat{right:0;bottom:0;width:100%;height:100%;max-height:none;border-radius:0}.chatFab{right:14px;bottom:14px;width:54px;height:54px}.chatFab .lbl{display:none}.themeDots{bottom:84px!important}}
 </style>
-<button class="chatFab" id="chatFab" aria-label="챗봇 열기"><span class="f" id="fabFlower">❁</span></button>
+<button class="chatFab" id="chatFab" aria-label="챗봇 열기"><svg class="f" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.4 1.4 4.5 3.5 5.9l-.8 3.2 3.7-2c.8.2 1.7.3 2.6.3 5 0 9-3.3 9-7.4S17 3.5 12 3.5z" fill="currentColor"/><circle cx="8.3" cy="11" r="1.2" fill="var(--onPrimary)"/><circle cx="12" cy="11" r="1.2" fill="var(--onPrimary)"/><circle cx="15.7" cy="11" r="1.2" fill="var(--onPrimary)"/></svg></button>
 <div class="chat" id="chat" role="dialog" aria-label="Mina 챗봇">
   <div class="hd"><span class="av">❁</span><b>Mina 봇</b><button class="x" id="chatX" aria-label="닫기">×</button></div>
   <div class="log" id="chatLog" aria-live="polite"></div>
@@ -797,7 +824,8 @@ async function startBear() {
   const B = makeDanceBear(THREE, K);
   const holder = new THREE.Group(); holder.add(B.root); scene.add(holder);
 
-  const resize = () => { const r = cvs.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); };
+  // 폰에서는 곰이 첫 화면의 주인공이라 카메라를 가까이 둔다(손을 들어도 잘리지 않는 거리)
+  const resize = () => { const r = cvs.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.position.z = innerWidth < 900 ? 6.9 : 8.2; camera.position.y = innerWidth < 900 ? -0.45 : 0.1; camera.updateProjectionMatrix(); };
   addEventListener('resize', resize); resize();
 
   // 마우스 쪽으로 고개를 돌린다
@@ -1586,20 +1614,23 @@ document.querySelectorAll('[data-group]').forEach((g) => io.observe(g));
 (function shimmer() {
   const host = document.querySelector('[data-shimmer]');
   if (!host || reduced) return;
-  const W = innerWidth - 50, H = innerHeight - 50;
-  for (let i = 0; i < 15; i++) {
+  // 폰: 개수를 줄이고 작게, 글자 뒤로(CSS z-index 0)
+  const small = innerWidth < 750;
+  const bloomB = document.querySelector('.bloom')?.getBoundingClientRect().bottom;
+  const W = innerWidth - (small ? 20 : 50), H = small && bloomB ? bloomB - 24 : innerHeight - 50, MIN = small ? 10 : 100, N = small ? 8 : 15;
+  for (let i = 0; i < N; i++) {
     const d = document.createElement('div');
     d.className = 'dot' + (i % 2 === 0 ? ' fill' : '');
     host.appendChild(d);
     const ani = Animate().addElement(d).setFill('forwards');
     const move = (x, y, s) => {
-      const nx = Math.max(100, Math.min(Math.random() * 500 - 250 + x, W));
-      const ny = Math.max(100, Math.min(Math.random() * 500 - 250 + y, H));
-      const ns = Math.random() * 3.5 + 0.5;
+      const nx = Math.max(MIN, Math.min(Math.random() * 500 - 250 + x, W));
+      const ny = Math.max(MIN, Math.min(Math.random() * 500 - 250 + y, H));
+      const ns = small ? Math.random() * 1.4 + 0.4 : Math.random() * 3.5 + 0.5;
       ani.setKeyframes([{ transform: `translate(${x}px, ${y}px) scale(${s})` }, { transform: `translate(${nx}px, ${ny}px) scale(${ns})` }])
         .setDuration(Math.random() * 2500 + 2500).play().then(() => move(nx, ny, ns));
     };
-    move(i * 100, Math.random() * 900, 1);
+    move(small ? (i * 47) % W : i * 100, Math.random() * (small ? H : 900), 1);
   }
 })();
 
@@ -1632,7 +1663,7 @@ document.querySelectorAll('[data-theme-name]').forEach((el) => {
 // 메일 주소 복사 → Mi library Toast
 document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
   navigator.clipboard?.writeText(b.dataset.copy);
-  Toast.create({ message: '메일 주소를 복사했어요 💌' }).present();
+  Toast.create({ message: window.T ? window.T('copied') : '메일 주소를 복사했어요 💌' }).present();
 }));
 // Mi library 시연 버튼
 document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => {
@@ -1642,6 +1673,86 @@ document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('clic
 
 // 끌어서 넘기는 줄 → Mi library setDragger (기존 DragContainer와 같은 구조)
 document.querySelectorAll('[data-drag]').forEach((box) => setDragger(box, box.firstElementChild));
+
+// en / jp 번역 사전. 키는 화면의 한국어 원문 그대로다(원문을 바꾸면 여기도 같이 바꾼다).
+window.__HX = {
+  lead: { en: 'Full-stack developer who built <b>Forceteller</b> for 3 years and 9 months', jp: '<span class="nw"><b>Forceteller</b>を</span><span class="nw">3年9ヶ月</span><span class="nw">作ってきた</span><span class="nw">フルスタック開発者</span>' },
+};
+window.__TX = {
+  '만나서 반가워요! 저는': { en: "Welcome! I'm", jp: 'はじめまして! 私は' },
+  '경력 보기 ↓': { en: 'View career ↓', jp: '経歴を見る ↓' },
+  '운칠기삼': { en: 'Unchilgisam', jp: 'Unchilgisam' },
+  '3년 9개월': { en: '3 yrs 9 mos', jp: '3年9ヶ月' },
+  '운세 앱 포스텔러 개발·운영': { en: 'Built and ran the fortune app Forceteller', jp: '占いアプリ「Forceteller」の開発・運用' },
+  '누적 가입자 750만 명 (2023.05 기사 기준)': { en: '7.5 million total sign-ups (per a May 2023 article)', jp: '累計会員数750万人(2023年5月の記事より)' },
+  'AI 운세': { en: 'AI fortune', jp: 'AI占い' },
+  '질문 접수·결제·답변 생성까지 1인 설계, 출시': { en: 'Designed and launched it alone, from question intake and payment to answer generation', jp: '質問受付・決済・回答生成まで一人で設計しリリース' },
+  '한·일·영 하이브리드 앱': { en: 'Hybrid app in Korean, Japanese and English', jp: '韓・日・英ハイブリッドアプリ' },
+  '3개국 공통 컴포넌트, Kotlin 결제 모듈': { en: 'Components shared across 3 countries, Kotlin payment module', jp: '3か国共通コンポーネント、Kotlin決済モジュール' },
+  '웹 이벤트': { en: 'Web events', jp: 'Webイベント' },
+  'Vue·Canvas 이벤트 페이지 약 30개': { en: 'About 30 event pages with Vue and Canvas', jp: 'Vue・Canvasのイベントページ約30本' },
+  '에이아이오투오': { en: 'AIO2O', jp: 'AIO2O' },
+  '6개월': { en: '6 mos', jp: '6ヶ月' },
+  'AI 서비스 4종 개발': { en: 'Built 4 AI services', jp: 'AIサービス4種の開発' },
+  'AI 가격 협상 솔루션 관리자 기능 단독 개발': { en: 'Built the admin features of an AI price-negotiation solution solo', jp: 'AI価格交渉ソリューションの管理機能を単独開発' },
+  '가게 이름으로 홈페이지를 만드는 서비스 주담당': { en: 'Lead developer of a service that builds a website from a store name', jp: '店名からホームページを作るサービスの主担当' },
+  '날씨각': { en: 'Nalssigak', jp: 'Nalssigak' },
+  '날씨별 활동 추천 웹·토스 미니앱 단독 개발': { en: 'Built a weather-based activity recommender (web and Toss mini app) solo', jp: '天気に合わせたおすすめ(Web・Tossミニアプリ)を単独開発' },
+  '병원 마케팅 진단 리포트 백엔드': { en: 'Backend for hospital marketing diagnosis reports', jp: '病院マーケティング診断レポートのバックエンド' },
+  '피씨티': { en: 'PCT', jp: 'PCT' },
+  '11개월': { en: '11 mos', jp: '11ヶ月' },
+  '의료 설문 웹 개발 리드': { en: 'Led a medical survey web project', jp: '医療アンケートWeb開発のリード' },
+  '닥터앤서 설문': { en: 'Dr. Answer survey', jp: 'Dr.Answerアンケート' },
+  '대장암 위험도 예측 설문 시스템 DB 설계·개발': { en: 'DB design and development of a colorectal cancer risk survey system', jp: '大腸がんリスク予測アンケートシステムのDB設計・開発' },
+  '회사 홈페이지': { en: 'Company website', jp: '会社ホームページ' },
+  '기획부터 개발까지 단독': { en: 'Planned and built it alone', jp: '企画から開発まで単独' },
+  '캐릭터와 영어로 대화하는 스토리 앱': { en: 'Story app for talking with characters in English', jp: 'キャラクターと英語で会話するストーリーアプリ' },
+  'AI 캐릭터와 하루를 보내는 연애 시뮬레이션': { en: 'Dating sim where you spend the day with AI characters', jp: 'AIキャラクターと一日を過ごす恋愛シミュレーション' },
+  '밤의운세': { en: 'Night Fortune', jp: '夜の運勢' },
+  '캐릭터가 사주 풀이를 읽어 주는 웹서비스': { en: 'Web service where characters read your saju (Korean four pillars)', jp: 'キャラクターが四柱推命の鑑定を読み上げるWebサービス' },
+  '창 너머 마을': { en: 'Window Village', jp: '窓の向こうの村' },
+  '창문 너머 주민의 하루를 지켜보는 관찰 게임': { en: "Observation game where you watch villagers' days through a window", jp: '窓越しに住民の一日を見守る観察ゲーム' },
+  'AI 이력서 작성·평가': { en: 'Write and review resumes with AI', jp: 'AIで履歴書の作成・評価' },
+  '메시지를 3D 편지로 만드는 방명록': { en: 'Guestbook that turns messages into 3D letters', jp: 'メッセージを3Dの手紙にするゲストブック' },
+  '코더보송곰': { en: 'Coder Bosong Bear', jp: 'コーダー・ボソングマ' },
+  '브라우저 동작 원리 1편': { en: 'How browsers work, Part 1', jp: 'ブラウザの仕組み 第1回' },
+  '브라우저 동작 원리 2편': { en: 'How browsers work, Part 2', jp: 'ブラウザの仕組み 第2回' },
+  'DB 인덱스': { en: 'DB indexes', jp: 'DBインデックス' },
+  'N+1 쿼리': { en: 'N+1 queries', jp: 'N+1クエリ' },
+  'DB 연결 풀 고갈': { en: 'DB connection pool exhaustion', jp: 'DBコネクションプールの枯渇' },
+  '개발자 할로윈 괴담': { en: 'Developer Halloween horror stories', jp: '開発者のハロウィン怪談' },
+  '1화 Can I get~?': { en: 'Ep.1 Can I get~?', jp: '第1話 Can I get~?' },
+  '2화 Where are you?': { en: 'Ep.2 Where are you?', jp: '第2話 Where are you?' },
+  '3화 Are you okay?': { en: 'Ep.3 Are you okay?', jp: '第3話 Are you okay?' },
+  '4화 Nice to meet you': { en: 'Ep.4 Nice to meet you', jp: '第4話 Nice to meet you' },
+  '5화 Watch out! Hurry up!': { en: 'Ep.5 Watch out! Hurry up!', jp: '第5話 Watch out! Hurry up!' },
+  '이 페이지의 애니메이션, 카드 드래그, 팝업, 알림에 쓴 라이브러리': { en: "The library behind this page's animations, card dragging, popups and toasts", jp: 'このページのアニメーション、カードのドラッグ、ポップアップ、通知に使ったライブラリ' },
+  '사용법 전체 보기 ↗': { en: 'See full usage ↗', jp: '使い方をすべて見る ↗' },
+  '실행 ▶': { en: 'Run ▶', jp: '実行 ▶' },
+  'Mina 봇': { en: 'Mina bot', jp: 'Minaボット' },
+  '주소 복사': { en: 'Copy address', jp: 'アドレスをコピー' },
+  '이름': { en: 'Name', jp: '名前' },
+  '메일': { en: 'Email', jp: 'メールアドレス' },
+  '제목': { en: 'Subject', jp: '件名' },
+  '메세지': { en: 'Message', jp: '本文' },
+  '보내기💕': { en: 'Send💕', jp: '送る💕' },
+  '현재 페이지는 Mi library로 제작되었습니다.': { en: 'This website is made with Mi library.', jp: 'このページはMi libraryで作成されています。' },
+  // 속성(aria-label, alt, placeholder)
+  '메뉴': { en: 'Menu', jp: 'メニュー' },
+  '코더보송곰 3D 캐릭터. 누르면 춤을 춰요': { en: 'Coder Bosong Bear 3D character. Tap to make it dance', jp: 'コーダー・ボソングマの3Dキャラクター。タップすると踊ります' },
+  '포스텔러 영문판 화면': { en: 'Forceteller English app screen', jp: 'Forceteller英語版の画面' },
+  '포스텔러 이벤트 페이지': { en: 'Forceteller event page', jp: 'Forcetellerのイベントページ' },
+  '끌어서 넘기기': { en: 'Drag to scroll', jp: 'ドラッグしてスクロール' },
+  'Storytalk 페이스톡 화면': { en: 'Storytalk face talk screen', jp: 'Storytalkのフェイストーク画面' },
+  'Storytalk 문장 복습 화면': { en: 'Storytalk sentence review screen', jp: 'Storytalkの文章復習画面' },
+  'Momentos 오늘 화면': { en: 'Momentos Today screen', jp: 'Momentosの今日画面' },
+  'Momentos 내 방 화면': { en: 'Momentos My Room screen', jp: 'Momentosのマイルーム画面' },
+  '챗봇 열기': { en: 'Open chatbot', jp: 'チャットボットを開く' },
+  'Mina 챗봇': { en: 'Mina chatbot', jp: 'Minaチャットボット' },
+  '닫기': { en: 'Close', jp: '閉じる' },
+  '질문 입력': { en: 'Ask a question', jp: '質問を入力' },
+  '보내기': { en: 'Send', jp: '送信' },
+};
 
 // 개선안 전용: 제목 줄이 아래에서 올라오는 효과, 꽃 회전 (모두 Mi library Animate)
 const spin = (el, ms, dir) => el && Animate().addElement(el)
@@ -1654,31 +1765,128 @@ document.querySelectorAll('[data-font]').forEach((b) => b.addEventListener('clic
   document.querySelectorAll('[data-font]').forEach((x) => x.classList.toggle('on', x === b));
 }));
 
+// ── 언어 전환 ko / en / jp (기존 사이트 메뉴의 언어 버튼과 같은 세 언어) ──
+// 화면 글자는 한국어가 원본이다. en/jp 는 TX(글자 그대로 → 번역), HX(data-i18n 묶음), STR(스크립트 문구)에서 꺼낸다.
+const LANGS = ['ko', 'en', 'jp'];
+const TX = window.__TX || {};
+const HX = window.__HX || {};
+const STR = {
+  copied: { ko: '메일 주소를 복사했어요 💌', en: 'Email address copied 💌', jp: 'メールアドレスをコピーしました 💌' },
+  sent: { ko: '소중한 의견 감사드립니다!', en: 'Thank you for the message!', jp: 'メッセージありがとうございます！' },
+  sendFail: { ko: '오류가 있는 것 같아요..', en: 'Failed to send the message.', jp: 'メッセージの送信に失敗しました' },
+  fallback: { ko: '그 내용은 아직 답하기 어려워요. 메일로 물어봐 주세요: bellella13@gmail.com', en: "I can't answer that yet. Please ask Mina by email: bellella13@gmail.com", jp: 'その質問にはまだお答えできません。メールでお問い合わせください: bellella13@gmail.com' },
+};
+const SUGS = {
+  ko: ['포스텔러에서 뭘 했어요?', '주력 기술은?', '백엔드 경험은?', 'AI 서비스 경험은?'],
+  en: ['What did you do at Forceteller?', 'Main tech stack?', 'Backend experience?', 'AI service experience?'],
+  jp: ['Forcetellerでは何をしましたか？', '得意な技術は？', 'バックエンドの経験は？', 'AIサービスの経験は？'],
+};
+let LANG = (() => {
+  const saved = localStorage.getItem('mina-lang');
+  if (LANGS.includes(saved)) return saved;
+  const n = (navigator.language || 'ko').toLowerCase();
+  return n.startsWith('ko') ? 'ko' : n.startsWith('ja') ? 'jp' : 'en';
+})();
+const T = (k) => (STR[k] ? STR[k][LANG] : k);
+window.T = T;
+const HANGUL = /[\uAC00-\uD7A3]/;
+const origText = new WeakMap();
+const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+const applyLang = (lang) => {
+  LANG = lang; localStorage.setItem('mina-lang', lang);
+  document.documentElement.lang = lang === 'jp' ? 'ja' : lang;
+  document.querySelectorAll('.nav .lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    if (el.dataset.ko == null) el.dataset.ko = el.innerHTML;
+    const h = HX[el.dataset.i18n];
+    el.innerHTML = lang === 'ko' || !h ? el.dataset.ko : h[lang];
+  });
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement.closest('script,style,[data-i18n],#chatLog,.codeBox') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  for (let n; (n = walker.nextNode()); ) {
+    if (!origText.has(n)) { if (!HANGUL.test(n.nodeValue)) continue; origText.set(n, n.nodeValue); }
+    const o = origText.get(n), k = o.trim(), t = TX[k];
+    n.nodeValue = lang === 'ko' || !t ? o : o.replace(k, t[lang]);
+  }
+  document.querySelectorAll('*').forEach((el) => ATTRS.forEach((a) => {
+    const v = el.getAttribute(a); if (v == null) return;
+    const key = 'ko' + a.replace(/-./g, (m) => m[1].toUpperCase()).replace(/^./, (m) => m.toUpperCase());
+    if (el.dataset[key] == null) { if (!HANGUL.test(v)) return; el.dataset[key] = v; }
+    const o = el.dataset[key], t = TX[o];
+    el.setAttribute(a, lang === 'ko' || !t ? o : t[lang]);
+  }));
+  if (window.renderSugs) window.renderSugs();
+};
+document.querySelectorAll('.nav .lang button').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
 // ── 챗봇 (시안: 키워드로 답을 고름. 실제 버전은 서버의 AI가 같은 정보로 답함) ──
 const KB = [
-  { k: ['포스텔러', '운칠기삼', 'forceteller', '운세 앱', '가장 오래'], a: '운칠기삼에서 2020.04부터 2023.12까지 3년 9개월 동안 운세 앱 포스텔러를 개발·운영했어요.\n· AI 운세: 질문 접수·결제·답변 생성까지 1인 설계, 출시\n· 한·일·영 하이브리드 앱: 공통 컴포넌트, Kotlin 결제 모듈\n· Vue·Canvas 웹 이벤트 약 30개\n· 백오피스 서버와 AWS 운영' },
-  { k: ['에이아이오투오', 'aio2o', 'negotium', '네고', 'web4ai', '날씨각', 'infinith', '최근'], a: '가장 최근 회사는 에이아이오투오(2026.05–2026.10)예요. AI 서비스 4종을 만들었어요.\n· NEGOTIUM: AI 가격 협상 솔루션 관리자 기능 단독 개발\n· web4ai: 가게 이름으로 홈페이지를 만드는 서비스 주담당\n· 날씨각: 웹·토스 미니앱 단독 개발\n· infinith: 병원 마케팅 진단 리포트 백엔드' },
-  { k: ['피씨티', '첫 회사', '닥터앤서', '의료'], a: '첫 회사는 피씨티(2019.03–2020.01)예요. 대장암 위험도를 예측하는 닥터앤서 설문 시스템의 DB 설계와 개발을 리드했어요.' },
-  { k: ['백엔드', '서버', 'backend', 'nest', 'node', 'fastapi', 'db', '데이터베이스', 'aws'], a: '백엔드는 NestJS·Node.js를 주로 쓰고, FastAPI와 Hono도 써 봤어요.\n· 포스텔러 백오피스 서버, AWS(EC2·RDS·Lambda) 운영\n· infinith 리포트 백엔드\n· Storytalk·Momentos 서버(NestJS, Prisma) 직접 개발' },
-  { k: ['프론트', '프런트', 'frontend', 'react', 'vue', 'next', '웹'], a: '프론트엔드는 React·Next.js가 주력이고 Vue도 오래 썼어요.\n· 포스텔러 웹 이벤트(Vue·Canvas) 약 30개\n· 직접 만든 UI 라이브러리 Mi library\n· 밤의운세(Next.js, WebGL2)' },
-  { k: ['앱', '모바일', 'react native', 'rn', '스토어', 'ios', '안드로이드', 'kotlin'], a: '앱은 React Native로 Storytalk를 혼자 만들어 App Store와 Google Play에 출시했어요. 포스텔러에서는 한·일·영 하이브리드 앱과 Kotlin 결제 모듈을 만들었어요.' },
-  { k: ['ai', 'llm', 'gpt', 'gemini', '인공지능', '프롬프트'], a: 'AI 서비스 경험이 많아요.\n· 포스텔러 AI 운세 1인 설계, 출시\n· NEGOTIUM, web4ai (에이아이오투오)\n· Storytalk: Gemini로 캐릭터 영어 대화\n· Momentos: AI 캐릭터 연애 시뮬레이션' },
-  { k: ['기술', '스택', '스킬', 'skill', 'stack', '언어', '뭘 잘', '잘하'], a: '웹·앱·서버를 모두 다루는 풀스택이에요.\n· 프론트: React, Next.js, Vue\n· 앱: React Native, Kotlin(결제 모듈)\n· 서버: NestJS, Node.js, FastAPI, Hono\n· 인프라: AWS(EC2·RDS·Lambda)\n· AI: Gemini, OpenAI' },
-  { k: ['경력', '몇 년', '연차', '년차', '회사', '이력'], a: '5년 차 풀스택 개발자예요.\n· 에이아이오투오 2026.05–2026.10 (6개월)\n· 운칠기삼(포스텔러) 2020.04–2023.12 (3년 9개월)\n· 피씨티 2019.03–2020.01 (11개월)' },
-  { k: ['storytalk', '스토리톡'], a: 'Storytalk는 캐릭터와 영어로 대화하며 이야기를 따라가는 앱이에요. React Native·NestJS·Gemini로 혼자 만들어 App Store와 Google Play에 출시했어요.' },
-  { k: ['momentos', '모멘토스'], a: 'Momentos는 AI 캐릭터와 하루를 보내는 연애 시뮬레이션 앱이에요. React Native·NestJS·Prisma로 만들었어요.' },
-  { k: ['밤의운세', '사주'], a: '밤의운세는 캐릭터가 사주 풀이를 읽어 주는 웹서비스예요. Next.js·Hono·WebGL2로 만들었어요.' },
-  { k: ['mi library', 'milibrary', '라이브러리', '미라이브러리'], a: 'Mi library는 직접 만들어 npm에 올린 UI 라이브러리예요. 이 페이지의 애니메이션, 카드 드래그, 알림이 모두 Mi library로 동작해요.' },
-  { k: ['연락', '메일', '이메일', '채용', '면접', '제안', 'contact'], a: '메일로 연락 주세요: bellella13@gmail.com\n페이지 아래 Contact 폼으로 보내셔도 돼요.' },
-  { k: ['안녕', '하이', 'hi', 'hello', '누구'], a: '안녕하세요! 최미나의 포트폴리오 챗봇이에요. 기술이나 경력에 대해 물어보세요.' },
+  { k: ['포스텔러', '운칠기삼', 'forceteller', '운세 앱', '가장 오래', 'fortune'], a: {
+    ko: '운칠기삼에서 2020.04부터 2023.12까지 3년 9개월 동안 운세 앱 포스텔러를 개발·운영했어요.\n· AI 운세: 질문 접수·결제·답변 생성까지 1인 설계, 출시\n· 한·일·영 하이브리드 앱: 공통 컴포넌트, Kotlin 결제 모듈\n· Vue·Canvas 웹 이벤트 약 30개\n· 백오피스 서버와 AWS 운영',
+    en: 'Mina built and ran the fortune app Forceteller at Unchilgisam for 3 years and 9 months (2020.04–2023.12).\n· AI fortune: designed and launched it alone, from question intake and payment to answer generation\n· Hybrid app in Korean, Japanese and English: shared components and a Kotlin payment module\n· About 30 web event pages with Vue and Canvas\n· Back-office server and AWS operations',
+    jp: 'ウンチルギサム(Unchilgisam)で2020.04から2023.12まで3年9ヶ月、占いアプリForcetellerを開発・運用しました。\n· AI占い: 質問受付・決済・回答生成まで一人で設計しリリース\n· 韓・日・英ハイブリッドアプリ: 共通コンポーネント、Kotlin決済モジュール\n· Vue・CanvasのWebイベント約30本\n· バックオフィスサーバーとAWSの運用' } },
+  { k: ['에이아이오투오', 'aio2o', 'negotium', '네고', 'web4ai', '날씨각', 'infinith', '최근', 'recent', '最近'], a: {
+    ko: '가장 최근 회사는 에이아이오투오(2026.05–2026.10)예요. AI 서비스 4종을 만들었어요.\n· NEGOTIUM: AI 가격 협상 솔루션 관리자 기능 단독 개발\n· web4ai: 가게 이름으로 홈페이지를 만드는 서비스 주담당\n· 날씨각: 웹·토스 미니앱 단독 개발\n· infinith: 병원 마케팅 진단 리포트 백엔드',
+    en: "Mina's most recent company is AIO2O (2026.05–2026.10), where she built 4 AI services.\n· NEGOTIUM: built the admin features of an AI price-negotiation solution solo\n· web4ai: lead developer of a service that builds a website from a store name\n· Nalssigak: built the web and Toss mini app solo\n· infinith: backend for hospital marketing diagnosis reports",
+    jp: '直近の会社はAIO2O(2026.05–2026.10)で、AIサービスを4つ作りました。\n· NEGOTIUM: AI価格交渉ソリューションの管理機能を単独開発\n· web4ai: 店名からホームページを作るサービスの主担当\n· Nalssigak: Web・Tossミニアプリを単独開発\n· infinith: 病院マーケティング診断レポートのバックエンド' } },
+  { k: ['피씨티', '첫 회사', '닥터앤서', '의료', 'pct', 'first job', 'medical', '医療', '最初'], a: {
+    ko: '첫 회사는 피씨티(2019.03–2020.01)예요. 대장암 위험도를 예측하는 닥터앤서 설문 시스템의 DB 설계와 개발을 리드했어요.',
+    en: "Mina's first company was PCT (2019.03–2020.01). She led the DB design and development of the Dr. Answer survey system, which predicts colorectal cancer risk.",
+    jp: '最初の会社はPCT(2019.03–2020.01)です。大腸がんリスクを予測するDr.AnswerアンケートシステムのDB設計と開発をリードしました。' } },
+  { k: ['백엔드', '서버', 'backend', 'server', 'nest', 'node', 'fastapi', 'db', '데이터베이스', 'aws', 'バックエンド', 'サーバー'], a: {
+    ko: '백엔드는 NestJS·Node.js를 주로 쓰고, FastAPI와 Hono도 써 봤어요.\n· 포스텔러 백오피스 서버, AWS(EC2·RDS·Lambda) 운영\n· infinith 리포트 백엔드\n· Storytalk·Momentos 서버(NestJS, Prisma) 직접 개발',
+    en: 'On the backend Mina mainly uses NestJS and Node.js, and has also used FastAPI and Hono.\n· Forceteller back-office server and AWS (EC2, RDS, Lambda) operations\n· infinith report backend\n· Built the Storytalk and Momentos servers herself (NestJS, Prisma)',
+    jp: 'バックエンドは主にNestJS・Node.jsを使い、FastAPIとHonoの経験もあります。\n· Forcetellerのバックオフィスサーバー、AWS(EC2・RDS・Lambda)の運用\n· infinithのレポートバックエンド\n· Storytalk・Momentosのサーバー(NestJS, Prisma)を自分で開発' } },
+  { k: ['프론트', '프런트', 'frontend', 'front', 'react', 'vue', 'next', '웹', 'web', 'フロント'], a: {
+    ko: '프론트엔드는 React·Next.js가 주력이고 Vue도 오래 썼어요.\n· 포스텔러 웹 이벤트(Vue·Canvas) 약 30개\n· 직접 만든 UI 라이브러리 Mi library\n· 밤의운세(Next.js, WebGL2)',
+    en: "On the frontend Mina's main tools are React and Next.js, and she has used Vue for a long time.\n· About 30 Forceteller web event pages (Vue, Canvas)\n· Mi library, a UI library she made herself\n· Night Fortune (Next.js, WebGL2)",
+    jp: 'フロントエンドはReact・Next.jsが主力で、Vueも長く使ってきました。\n· ForcetellerのWebイベント(Vue・Canvas)約30本\n· 自作のUIライブラリMi library\n· 夜の運勢(Next.js, WebGL2)' } },
+  { k: ['앱', '모바일', 'react native', 'rn', '스토어', 'ios', '안드로이드', 'kotlin', 'app', 'mobile', 'android', 'アプリ', 'モバイル'], a: {
+    ko: '앱은 React Native로 Storytalk를 혼자 만들어 App Store와 Google Play에 출시했어요. 포스텔러에서는 한·일·영 하이브리드 앱과 Kotlin 결제 모듈을 만들었어요.',
+    en: 'Mina built Storytalk alone with React Native and released it on the App Store and Google Play. At Forceteller she built the hybrid app in Korean, Japanese and English, and its Kotlin payment module.',
+    jp: 'アプリはReact NativeでStorytalkを一人で作り、App StoreとGoogle Playでリリースしました。Forcetellerでは韓・日・英のハイブリッドアプリとKotlin決済モジュールを作りました。' } },
+  { k: ['ai', 'llm', 'gpt', 'gemini', '인공지능', '프롬프트', 'prompt'], a: {
+    ko: 'AI 서비스 경험이 많아요.\n· 포스텔러 AI 운세 1인 설계, 출시\n· NEGOTIUM, web4ai (에이아이오투오)\n· Storytalk: Gemini로 캐릭터 영어 대화\n· Momentos: AI 캐릭터 연애 시뮬레이션',
+    en: 'Mina has built many AI services.\n· Forceteller AI fortune: designed and launched it alone\n· NEGOTIUM and web4ai (AIO2O)\n· Storytalk: English conversations with characters using Gemini\n· Momentos: a dating sim with AI characters',
+    jp: 'AIサービスの経験が豊富です。\n· ForcetellerのAI占いを一人で設計・リリース\n· NEGOTIUM、web4ai (AIO2O)\n· Storytalk: Geminiでキャラクターと英会話\n· Momentos: AIキャラクターとの恋愛シミュレーション' } },
+  { k: ['기술', '스택', '스킬', 'skill', 'stack', '언어', '뭘 잘', '잘하', 'tech', '技術', '得意'], a: {
+    ko: '웹·앱·서버를 모두 다루는 풀스택이에요.\n· 프론트: React, Next.js, Vue\n· 앱: React Native, Kotlin(결제 모듈)\n· 서버: NestJS, Node.js, FastAPI, Hono\n· 인프라: AWS(EC2·RDS·Lambda)\n· AI: Gemini, OpenAI',
+    en: 'Mina is a full-stack developer who works on web, apps and servers.\n· Frontend: React, Next.js, Vue\n· Apps: React Native, Kotlin (payment module)\n· Server: NestJS, Node.js, FastAPI, Hono\n· Infra: AWS (EC2, RDS, Lambda)\n· AI: Gemini, OpenAI',
+    jp: 'Web・アプリ・サーバーをすべて扱うフルスタック開発者です。\n· フロント: React, Next.js, Vue\n· アプリ: React Native, Kotlin(決済モジュール)\n· サーバー: NestJS, Node.js, FastAPI, Hono\n· インフラ: AWS(EC2・RDS・Lambda)\n· AI: Gemini, OpenAI' } },
+  { k: ['경력', '몇 년', '연차', '년차', '회사', '이력', 'career', 'experience', 'years', '経歴', '経験'], a: {
+    ko: '5년 차 풀스택 개발자예요.\n· 에이아이오투오 2026.05–2026.10 (6개월)\n· 운칠기삼(포스텔러) 2020.04–2023.12 (3년 9개월)\n· 피씨티 2019.03–2020.01 (11개월)',
+    en: 'Mina is a full-stack developer with 5 years of experience.\n· AIO2O 2026.05–2026.10 (6 months)\n· Unchilgisam (Forceteller) 2020.04–2023.12 (3 years 9 months)\n· PCT 2019.03–2020.01 (11 months)',
+    jp: '経験5年目のフルスタック開発者です。\n· AIO2O 2026.05–2026.10 (6ヶ月)\n· Unchilgisam(Forceteller) 2020.04–2023.12 (3年9ヶ月)\n· PCT 2019.03–2020.01 (11ヶ月)' } },
+  { k: ['storytalk', '스토리톡'], a: {
+    ko: 'Storytalk는 캐릭터와 영어로 대화하며 이야기를 따라가는 앱이에요. React Native·NestJS·Gemini로 혼자 만들어 App Store와 Google Play에 출시했어요.',
+    en: 'Storytalk is an app where you follow a story by talking with characters in English. Mina built it alone with React Native, NestJS and Gemini, and released it on the App Store and Google Play.',
+    jp: 'Storytalkはキャラクターと英語で会話しながら物語を進めるアプリです。React Native・NestJS・Geminiで一人で作り、App StoreとGoogle Playでリリースしました。' } },
+  { k: ['momentos', '모멘토스'], a: {
+    ko: 'Momentos는 AI 캐릭터와 하루를 보내는 연애 시뮬레이션 앱이에요. React Native·NestJS·Prisma로 만들었어요.',
+    en: 'Momentos is a dating sim app where you spend the day with AI characters. Mina built it with React Native, NestJS and Prisma.',
+    jp: 'MomentosはAIキャラクターと一日を過ごす恋愛シミュレーションアプリです。React Native・NestJS・Prismaで作りました。' } },
+  { k: ['밤의운세', '사주', 'night fortune', 'saju', '夜の運勢'], a: {
+    ko: '밤의운세는 캐릭터가 사주 풀이를 읽어 주는 웹서비스예요. Next.js·Hono·WebGL2로 만들었어요.',
+    en: 'Night Fortune is a web service where characters read you a saju (Korean four pillars) reading. Mina built it with Next.js, Hono and WebGL2.',
+    jp: '夜の運勢は、キャラクターが四柱推命の鑑定を読み上げてくれるWebサービスです。Next.js・Hono・WebGL2で作りました。' } },
+  { k: ['mi library', 'milibrary', '라이브러리', '미라이브러리', 'library', 'ライブラリ'], a: {
+    ko: 'Mi library는 직접 만들어 npm에 올린 UI 라이브러리예요. 이 페이지의 애니메이션, 카드 드래그, 알림이 모두 Mi library로 동작해요.',
+    en: "Mi library is a UI library Mina made and published on npm. This page's animations, card dragging and toasts all run on Mi library.",
+    jp: 'Mi libraryは自作してnpmに公開したUIライブラリです。このページのアニメーション、カードのドラッグ、通知はすべてMi libraryで動いています。' } },
+  { k: ['연락', '메일', '이메일', '채용', '면접', '제안', 'contact', 'email', 'mail', 'hire', 'interview', '連絡', 'メール', '採用'], a: {
+    ko: '메일로 연락 주세요: bellella13@gmail.com\n페이지 아래 Contact 폼으로 보내셔도 돼요.',
+    en: 'Please contact Mina by email: bellella13@gmail.com\nYou can also use the Contact form at the bottom of the page.',
+    jp: 'メールでご連絡ください: bellella13@gmail.com\nページ下のContactフォームから送ることもできます。' } },
+  { k: ['안녕', '하이', 'hi', 'hello', '누구', 'who', 'こんにちは', '誰'], a: {
+    ko: '안녕하세요! 최미나의 포트폴리오 챗봇이에요. 기술이나 경력에 대해 물어보세요.',
+    en: "Hi! I'm the portfolio chatbot of Mina Choi. Ask me about her skills or career.",
+    jp: 'こんにちは！Mina Choiのポートフォリオチャットボットです。技術や経歴について聞いてください。' } },
 ];
-const SUGS = ['포스텔러에서 뭘 했어요?', '주력 기술은?', '백엔드 경험은?', 'AI 서비스 경험은?'];
 const chat = document.getElementById('chat'), log = document.getElementById('chatLog'), sug = document.getElementById('chatSug');
 const answer = (q) => {
   const s = q.toLowerCase();
   let best = null, score = 0;
   KB.forEach((it) => { const n = it.k.filter((k) => s.includes(k)).length; if (n > score) { score = n; best = it; } });
-  return best ? best.a : '그 내용은 아직 답하기 어려워요. 메일로 물어봐 주세요: bellella13@gmail.com';
+  return best ? best.a[LANG] : T('fallback');
 };
 const bubble = (text, who) => {
   const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text; log.appendChild(d);
@@ -1698,7 +1906,7 @@ const askOne = async (q) => {
   sug.style.display = 'flex'; log.scrollTop = log.scrollHeight;
 };
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
-SUGS.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => ask(s); sug.appendChild(b); });
+window.renderSugs = () => { sug.innerHTML = ''; SUGS[LANG].forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => ask(s); sug.appendChild(b); }); };
 let greeted = false;
 const toggleChat = (open) => {
   chat.classList.toggle('open', open);
@@ -1711,7 +1919,6 @@ document.getElementById('chatFab').onclick = () => toggleChat(!chat.classList.co
 document.getElementById('chatX').onclick = () => toggleChat(false);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleChat(false); });
 document.getElementById('chatForm').addEventListener('submit', (e) => { e.preventDefault(); e.stopImmediatePropagation(); const i = document.getElementById('chatIn'); ask(i.value); i.value = ''; }, true);
-if (!reduced) spin(document.getElementById('fabFlower'), 8000, 1);
 
 // YouTube 카드: 끌기와 누르기를 구분하고, 누르면 Mi library Modal 팝업에서 재생
 let downX = 0;
@@ -1817,11 +2024,23 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
       body: JSON.stringify({ access_key: W3_KEY, from_name: 'mina-choi.com', ...data, subject: '[mina-choi.com] ' + data.subject }),
     });
     const res = await r.json().catch(() => ({}));
-    if (r.ok && res.success) { Toast.create({ message: '소중한 의견 감사드립니다!' }).present(); f.reset(); }
-    else Toast.create({ message: '오류가 있는 것 같아요..' }).present();
+    if (r.ok && res.success) { Toast.create({ message: T('sent') }).present(); f.reset(); }
+    else Toast.create({ message: T('sendFail') }).present();
   } catch (err) {
-    Toast.create({ message: '오류가 있는 것 같아요..' }).present();
+    Toast.create({ message: T('sendFail') }).present();
   } finally { loading.dismiss(); }
 });
+
+// 폰 메뉴 안의 테마 색 (화면 오른쪽 세로줄 대신)
+const mmTheme = document.createElement('div'); mmTheme.className = 'mmTheme';
+document.querySelectorAll('.themeDots i').forEach((d) => {
+  const c = document.createElement('i'); c.style.background = d.style.background; c.title = d.title;
+  c.onclick = () => { d.click(); mmTheme.querySelectorAll('i').forEach((x) => x.classList.toggle('on', x === c)); };
+  if (d.classList.contains('on')) c.className = 'on';
+  mmTheme.appendChild(c);
+});
+mmenu.appendChild(mmTheme);
+
+applyLang(LANG);
 
 </script></body></html>
